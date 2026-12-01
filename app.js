@@ -19,7 +19,7 @@ var leaf=[];
 function applyX(){leaf.forEach(function(e){e.textContent=tr(e.dataset.en)})}
 var EN={},els=document.querySelectorAll("[data-i]"),root=document.documentElement,lang="en";
 els.forEach(function(e){EN[e.dataset.i]=EN[e.dataset.i]||e.textContent});
-function split(){var h=document.getElementById("h1"),n=0;if(!h)return;h.innerHTML=h.textContent.split(" ").map(function(w){return '<span class="w"><i style="--n:'+(n++)+'">'+w+'</i></span>'}).join(" ")}
+function split(){var h=document.getElementById("h1"),n=0;if(!h)return;var ws=h.textContent.trim().split(/\s+/),k=ws.length>3?ws.length-2:ws.length;h.innerHTML=ws.map(function(w,j){return '<span class="w'+(j>=k?' em':'')+'"><i style="--n:'+(n++)+'">'+w+'</i></span>'}).join(" ")}
 function setLang(l){lang=l;root.lang=l;root.dir=l==="ar"?"rtl":"ltr";var D=Object.assign({},EN,L[l]||{});els.forEach(function(e){e.textContent=D[e.dataset.i]});split();applyX();try{localStorage.setItem("haire-lang",l)}catch(e){}}
 document.getElementById("lang").onchange=function(){setLang(this.value)};
 function setMood(m){root.dataset.theme=m;try{localStorage.setItem("haire-mood",m)}catch(e){}}
@@ -85,3 +85,12 @@ addEventListener("keydown",function(e){if(e.key==="Escape")mclose()});
 var tbs=document.querySelectorAll(".tb"),tps=document.querySelectorAll(".tp");
 tbs.forEach(function(b){b.onclick=function(){tbs.forEach(function(x){x.classList.remove("on")});tps.forEach(function(x){x.classList.remove("on")});b.classList.add("on");tps[+b.dataset.t].classList.add("on")}});
 })();
+
+/* manifesto: words fill in reading order as the section scrolls past */
+(function(){var w=document.getElementById("what");if(!w)return;var f=w.querySelector(".fill");if(!f)return;
+if(matchMedia("(prefers-reduced-motion: reduce)").matches){f.style.setProperty("--fp","100%");return}
+var cur=0,tgt=0,raf=0;
+function measure(){var r=w.getBoundingClientRect(),vh=innerHeight;tgt=Math.min(1,Math.max(0,(vh*.85-r.top)/(r.height*.95)))}
+function tick(){cur+=(tgt-cur)*.12;if(Math.abs(tgt-cur)<.001)cur=tgt;f.style.setProperty("--fp",(cur*100).toFixed(2)+"%");raf=cur!==tgt?requestAnimationFrame(tick):0}
+function go(){measure();if(!raf)raf=requestAnimationFrame(tick)}
+addEventListener("scroll",go,{passive:true});addEventListener("resize",go);go()})();
