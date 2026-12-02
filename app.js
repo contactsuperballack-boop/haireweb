@@ -87,11 +87,17 @@ var tbs=document.querySelectorAll(".tb"),tps=document.querySelectorAll(".tp");
 tbs.forEach(function(b){b.onclick=function(){tbs.forEach(function(x){x.classList.remove("on")});tps.forEach(function(x){x.classList.remove("on")});b.classList.add("on");tps[+b.dataset.t].classList.add("on")}});
 })();
 
-/* manifesto: words fill in reading order as the section scrolls past */
-(function(){var w=document.getElementById("what");if(!w)return;var f=w.querySelector(".fill");if(!f)return;
-if(matchMedia("(prefers-reduced-motion: reduce)").matches){f.style.setProperty("--fp","100%");return}
-var cur=0,tgt=0,raf=0;
-function measure(){var r=w.getBoundingClientRect(),vh=innerHeight;tgt=Math.min(1,Math.max(0,(vh*.85-r.top)/(r.height*.95)))}
-function tick(){cur+=(tgt-cur)*.12;if(Math.abs(tgt-cur)<.001)cur=tgt;f.style.setProperty("--fp",(cur*100).toFixed(2)+"%");raf=cur!==tgt?requestAnimationFrame(tick):0}
-function go(){measure();if(!raf)raf=requestAnimationFrame(tick)}
-addEventListener("scroll",go,{passive:true});addEventListener("resize",go);go()})();
+/* manifesto: words light up in reading order as the section scrolls past */
+(function(){var w=document.getElementById("what");if(!w)return;var f=w.querySelector(".fill");if(!f)return;var words=[];
+(function wrap(n){Array.prototype.slice.call(n.childNodes).forEach(function(c){
+if(c.nodeType===3){var fr=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(t){if(!t)return;if(/^\s+$/.test(t)){fr.appendChild(document.createTextNode(t))}else{var s=document.createElement("span");s.className="wd";s.textContent=t;words.push(s);fr.appendChild(s)}});n.replaceChild(fr,c)}
+else if(c.nodeType===1)wrap(c)})})(f);
+var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function upd(){var r=w.getBoundingClientRect(),p=reduce?1:Math.min(1,Math.max(0,(innerHeight*.78-r.top)/(r.height*.85))),n=Math.round(p*words.length);words.forEach(function(s,i){s.classList.toggle("lit",i<n)})}
+addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);upd()})();
+/* claim-to-proof cycler on the home page */
+(function(){var c=document.getElementById("cycler");if(!c)return;var st=document.getElementById("cyst"),src=document.getElementById("cysrc"),tr=c.querySelectorAll(".cytrack i");
+var S=[["mi","Missing","No evidence yet. Request sent to the candidate."],["un","Uncertain","Mentioned in the cover letter, with no detail."],["co","Contradictory","Dates in the work sample don’t match the CV. Flagged for the panel."],["sp","Supported","A work sample describes the model and the candidate’s part in it."],["ok","Verified","Confirmed in writing by the candidate’s former head of risk."]];
+var i=0;function show(){var s=S[i];st.className="st "+s[0];st.textContent=s[1];src.textContent=s[2];tr.forEach(function(t,j){t.classList.toggle("lit",j<=i)})}
+show();if(matchMedia("(prefers-reduced-motion: reduce)").matches){i=4;show();return}
+setInterval(function(){i=(i+1)%S.length;show()},2200)})();
