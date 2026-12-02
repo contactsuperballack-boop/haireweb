@@ -834,3 +834,6 @@ section{padding:88px 0}
 @keyframes dlb{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 [data-theme="night"] .dl-bar{background:rgba(244,241,232,.18)}
 @media(prefers-reduced-motion:reduce){.dl-steps li{opacity:1;animation:none}.dl-bar i{animation:none}}
+/* socials as icons; tighter demo spacing */
+.soc a{width:40px;padding:0;justify-content:center}
+.demo{padding-top:0}.demo .dframe{margin-top:-20px}
