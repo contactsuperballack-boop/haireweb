@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" data-mood="day"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Haire interactive demo</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#EDE8DA;--pan:#F7F4EC;--line:#DDD7C4;--ink:#14201a;--mut:#66766d;--mint:#C9A24B;--mint2:#b88f33;--g:#0F5C45;--n:#0E1A16;--cream:#F7F4EC;--card:#fff;--txt:#14201a;--sub:#66766d;--bd:#e4e0d2;--pill:#fff;--hov:#ebe6d6;--soft:#e3efe9;--navbg:#fbfaf5;--tabbg:#ebe8dd;--barbg:#e8e4d6;--barfill:#0F5C45;--fl:#fbf3df;--flb:#ecd9a3;--inp:#fff;--acc:#0F5C45;--logo:#0F5C45;--wm:#0E1A16}
+html[data-mood=night]{--bg:#0E1A16;--pan:#12221c;--line:#21352d;--ink:#F7F4EC;--mut:#8fa59a;--cream:#101f19;--card:#17291f;--txt:#F7F4EC;--sub:#9db3a8;--bd:#25392f;--pill:#18302a;--hov:#18302a;--soft:#1d3a2f;--navbg:#0c1612;--tabbg:#17291f;--barbg:#26382f;--barfill:#C9A24B;--fl:#2a2412;--flb:#5b4a1e;--inp:#17291f;--acc:#C9A24B;--logo:#F7F4EC;--wm:#F7F4EC}
+.mk{display:block;flex:none}.wm{font-weight:800;letter-spacing:.07em;color:var(--wm)}
+html,body,#scr,#side,.card,.pill{transition:background .35s,color .35s,border-color .35s}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+#load{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;z-index:99;transition:opacity .6s}
+#load.off{opacity:0;pointer-events:none}
+@keyframes pop{50%{transform:translateY(-8px)}}
+.route{width:160px;height:2px;background:repeating-linear-gradient(90deg,var(--mint) 0 8px,transparent 8px 16px);background-size:16px 2px;animation:mv .6s linear infinite;opacity:.7}
+@keyframes mv{to{background-position:16px 0}}
+#load p{color:var(--mut);font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+#app{display:flex;height:100%}
+#side{width:290px;background:var(--pan);border-right:1px solid var(--line);padding:22px 16px;overflow:auto;flex:none}
+#side h1{font-size:20px;display:flex;align-items:center;gap:10px}
+#side h1 i{font-style:normal;width:30px;height:30px;border-radius:9px;background:var(--g);border:1.5px solid var(--mint);color:var(--ink);display:grid;place-items:center;font-size:15px}
+#side p.s{color:var(--mut);font-size:12.5px;margin:10px 0 16px;line-height:1.5}
+#q{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 13px;color:var(--ink);font:inherit;font-size:14px;outline:0;margin-bottom:6px}
+#q:focus{border-color:var(--mint)}
+.gl{font-size:11px;letter-spacing:.14em;color:var(--mut);margin:18px 6px 6px}
+.it{display:block;width:100%;text-align:left;padding:9px 12px;border-radius:9px;font-size:14px;color:var(--ink)}
+.it:hover{background:var(--hov)}
+.it.on{background:var(--mint);color:var(--n);font-weight:600}
+#stage{flex:1;display:grid;place-items:center;position:relative;min-width:0}
+#top{position:absolute;top:14px;left:14px;right:14px;display:none;justify-content:space-between;z-index:5}
+.pill{background:var(--pill);color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:9px 16px;font-size:13px}
+#fit{width:390px;height:800px;transform-origin:center}
+#ph{width:390px;height:800px;border-radius:54px;background:#050807;padding:11px;box-shadow:0 0 0 2px #2a4036,0 40px 90px #000a;position:relative}
+#ph:before{content:"";position:absolute;top:20px;left:50%;width:104px;height:28px;margin-left:-52px;background:#000;border-radius:20px;z-index:6}
+#scr{width:100%;height:100%;border-radius:44px;background:var(--cream);color:var(--txt);overflow:hidden;position:relative;display:flex;flex-direction:column}
+.sb{height:48px;flex:none;display:flex;justify-content:space-between;align-items:flex-end;padding:0 28px 6px;font-size:13px;font-weight:600}
+#body{flex:1;overflow:auto;padding:6px 18px 16px;scrollbar-width:none;animation:in .3s}
+#body::-webkit-scrollbar{display:none}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+#nav{flex:none;display:flex;justify-content:space-around;padding:8px 6px 18px;border-top:1px solid var(--bd);background:var(--navbg)}
+#nav button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;color:var(--sub);flex:1;min-height:44px}
+#nav b{font-size:19px;font-weight:400}
+#nav .on{color:var(--acc);font-weight:700}
+h2{font-size:26px;line-height:1.15;letter-spacing:-.02em;margin:10px 0 6px}
+h3{font-size:16px;margin:18px 0 8px}
+.m{color:var(--sub);font-size:13.5px;line-height:1.5}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:14px;margin:10px 0;display:block;width:100%;text-align:left}
+.card.sel{border-color:var(--acc);box-shadow:0 0 0 1.5px var(--acc)}
+.dk{background:var(--g);color:#eef7f1;border-color:var(--g)}
+.dk .m{color:#b5d3c5}
+.btn{display:block;width:100%;padding:15px;border-radius:15px;background:var(--g);color:#fff;font-weight:600;font-size:15px;text-align:center;margin:12px 0;min-height:48px}
+.btn.mint{background:var(--mint);color:var(--n)}
+.btn.o{background:none;border:1px solid var(--bd);color:var(--txt)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ch{display:inline-block;padding:9px 13px;border-radius:99px;background:var(--card);border:1px solid var(--bd);font-size:13px;margin:4px 6px 4px 0}
+.ch.on{background:var(--g);color:#fff;border-color:var(--g)}
+.ic{width:42px;height:42px;border-radius:13px;background:var(--soft);display:grid;place-items:center;font-size:19px;flex:none}
+.pr{font-weight:700}.tag{font-size:11px;background:var(--mint);color:var(--n);padding:3px 8px;border-radius:99px;font-weight:700}
+.sc{width:48px;height:48px;border-radius:50%;border:3px solid var(--mint);display:grid;place-items:center;font-weight:700;font-size:15px;flex:none;background:var(--card)}
+.bar{height:7px;border-radius:9px;background:var(--barbg);margin:5px 0 13px;overflow:hidden}.bar i{display:block;height:100%;background:var(--barfill);border-radius:9px}
+.fl{background:var(--fl);border:1px solid var(--flb);color:var(--txt);border-radius:14px;padding:11px 13px;font-size:13px;line-height:1.45;margin:8px 0}
+#chat{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.b{max-width:84%;padding:10px 13px;border-radius:16px;font-size:14px;line-height:1.45}
+.b.a{background:var(--card);border:1px solid var(--bd);align-self:flex-start}
+.b.u{background:var(--g);color:#fff;align-self:flex-end}
+.in{display:flex;gap:8px;margin-top:12px}
+.in input{flex:1;border:1px solid var(--bd);border-radius:99px;padding:12px 16px;font:inherit;font-size:14px;outline:0;background:var(--inp);color:var(--txt)}
+.in button{width:46px;border-radius:50%;background:var(--g);color:var(--mint)}
+.cen{text-align:center;padding-top:40px}
+.big{width:84px;height:84px;margin:0 auto 18px;border-radius:26px;background:var(--g);display:grid;place-items:center;font-size:40px;color:var(--cream);border:2.5px solid var(--mint);font-weight:700}
+.tabs{display:flex;background:var(--tabbg);border-radius:12px;padding:3px;margin:10px 0}
+.tabs button{flex:1;padding:9px;border-radius:9px;font-size:13px}.tabs .on{background:var(--card);font-weight:700}
+.mock{font-size:11px;color:var(--sub);text-align:center;margin-top:10px}
+@media(max-width:860px){#stage{padding-top:58px}#side{position:fixed;inset:0;width:100%;z-index:50;display:none}#side.open{display:block}#top{display:flex}#ph{box-shadow:none}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><symbol id="hm" viewBox="0 0 100 100"><rect width="27" height="100" rx="13.5" style="fill:var(--logo)"/><rect x="73" width="27" height="100" rx="13.5" style="fill:var(--logo)"/><rect x="26" y="52" width="48" height="7" fill="#C9A24B"/><circle cx="50" cy="55.5" r="11" fill="none" stroke="#C9A24B" stroke-width="6"/></symbol></svg>
+<div id="load"><svg class="mk" style="width:92px;height:92px;animation:pop 1.6s ease-in-out infinite"><use href="#hm"/></svg><div class="wm" style="font-size:40px">HAIRE</div><div class="route"></div><p>Evidence-first hiring</p></div>
+<div id="app">
+<aside id="side"><h1><svg class="mk" style="width:30px;height:30px"><use href="#hm"/></svg><span class="wm" style="font-size:22px">HAIRE</span></h1><p class="s">Interactive prototype with mock data. Tap any screen to jump in, or move through the app naturally.</p><button class="pill mb" onclick="toggleMood()" style="margin-bottom:12px"></button> <a class="pill" href="/briefing" target="_top" style="display:inline-block;margin-bottom:12px;text-decoration:none">Request a briefing</a><input id="q" placeholder="Search screens…"><div id="list"></div></aside>
+<main id="stage"><div id="top"><button class="pill" onclick="side.classList.add('open')">☰ Screens</button><button class="pill mb" onclick="toggleMood()"></button><button class="pill" onclick="reset()">↺ Reset</button></div>
+<div id="fit"><div id="ph"><div id="scr"><div class="sb"><span>9:41</span><span>5G ▮▮▮</span></div><div id="body"></div><div id="nav"></div></div></div></div></main></div>
+<script>
+const $=s=>document.querySelector(s),side=$('#side');
+const init=()=>({role:0,cand:0,slot:1,ind:0,chk:[1,1,1,1,0],pay:null,done:null,chat:[]});
+let S=init();
+const ROLES=[['Relationship Manager','Retail bank · Lagos',86,'Banking'],['Procurement Officer','State agency · Abuja',54,'Government'],['Programme Coordinator','NGO · Kano',41,'NGOs'],['Operations Lead','Logistics firm · Port Harcourt',63,'Enterprise']];
+const IND=[['▦','Banking','Relationship managers, tellers, credit analysts'],['⚖','Government','Procurement, civil service, agency roles'],['❖','NGOs','Programme staff, field officers, finance'],['◈','Enterprise','Operations, sales, graduate intake']];
+const C=[['Amina Bello',92,'7 of 7 claims verified','Retail banking · 6 yrs · Kaduna',[100,91,88,90],'No flags. Employer and certificates confirmed at source.'],['Chidi Okafor',88,'6 of 7 verified','Credit analyst · 5 yrs · Enugu',[86,88,90,80],'One former employer is unreachable. Haire is retrying.'],['Tolu Adeyemi',81,'5 of 7 verified','Branch operations · 4 yrs · Ibadan',[71,85,78,76],'Start date on one CV line does not match the employer record. Worth asking in the interview.'],['Ngozi Eze',74,'4 of 7 verified','Customer service · 3 yrs · Lagos',[57,80,70,68],'A certificate was not found with the issuer. Not rejected, held for your review.']];
+const CK=[['Credential & employment check','Verified at source'],['Skills assessment','25 min, role-specific'],['Structured interview','Same questions, scored the same way'],['Reference check','Collected and cross-checked'],['ID & integrity check','Optional, for regulated roles']];
+const SL=['Wed 14:00','Thu 10:00','Thu 15:30','Fri 09:00'];
+const N=n=>'₦'+Math.round(n).toLocaleString('en-NG');
+const hdr=(t,b)=>`<div class="row" style="margin:6px 0 4px">${b?`<button data-go="${b}" style="font-size:24px;width:40px;height:40px;text-align:left">‹</button>`:'<span style="width:40px"></span>'}<b style="font-size:15px">${t}</b><span style="width:40px"></span></div>`;
+const R={
+onboarding:()=>`<div class="cen"><svg class="mk" style="width:76px;height:76px;margin:0 auto 12px"><use href="#hm"/></svg><div class="wm" style="font-size:24px;margin-bottom:6px">HAIRE</div><h2>Hire on evidence, not guesswork</h2><p class="m">Haire verifies every claim, scores every candidate the same way, and shows you why. You make the final call.</p><div style="height:120px"></div><button class="btn" data-go="signin">Get started</button><button class="m" data-go="home" style="margin:6px;min-height:40px">I already have an account</button></div>`,
+signin:()=>`${hdr('Create account','onboarding')}<h2>Your work email</h2><p class="m">We'll send a 4-digit code. No passwords to remember.</p><div class="card"><p class="m">Work email</p><b>tunde@brightbank.example</b></div><button class="btn" data-go="otp">Send code</button><p class="m" style="text-align:center">By continuing you accept our Terms and Privacy Policy.</p>`,
+otp:()=>`${hdr('Verify','signin')}<h2>Enter the code</h2><p class="m">Sent to your email.</p><div class="row" style="margin:20px 0">${[4,8,1,6].map(n=>`<div class="card cen" style="padding:16px 0;font-size:24px;font-weight:700;margin:0;width:22%">${n}</div>`).join('')}</div><button class="btn" data-go="homefirst">Verify</button>`,
+homefirst:()=>`<h2>Welcome, Tunde 👋<br>What are you hiring for?</h2><p class="m">Pick an industry and Haire sets up the right checks.</p>${IND.map((x,i)=>`<button class="card row" data-ind="${i}"><div class="ic">${x[0]}</div><div style="flex:1"><b>${x[1]}</b><p class="m">${x[2]}</p></div><span>›</span></button>`).join('')}<button class="btn o" data-go="home">Skip, show my dashboard</button>`,
+home:()=>`<div class="row"><div><p class="m">Good morning</p><h2 style="margin:0">Tunde</h2></div><button class="ic" data-go="profile">◐</button></div><div class="card dk" style="margin-top:16px"><div class="row"><span class="tag">SHORTLIST READY</span><span class="m">Today</span></div><h3 style="margin:10px 0 0">Relationship Manager</h3><p class="m">86 applicants · 4 shortlisted with evidence · 3 CVs flagged for review</p><button class="btn mint" data-role="0" style="margin-bottom:0">Review shortlist</button></div><div class="row" style="margin-top:6px">${[['86','Applicants'],['41','Verified'],['4','Shortlisted']].map(s=>`<div class="card" style="text-align:center;margin:10px 4px 0;padding:12px 4px"><b style="font-size:20px">${s[0]}</b><p class="m">${s[1]}</p></div>`).join('')}</div><h3>Quick actions</h3><div class="row">${[['▤','Roles','roles'],['✦','Ask Haire','chat'],['✓','Checks','assess'],['◈','Industries','industries']].map(a=>`<button data-go="${a[2]}" style="text-align:center;flex:1"><div class="ic" style="margin:0 auto 5px">${a[0]}</div><span style="font-size:12px">${a[1]}</span></button>`).join('')}</div><h3>Needs your attention</h3><button class="card row" data-cand="2"><div><b>Tolu Adeyemi</b><p class="m">Date mismatch flagged</p></div><span>›</span></button>`,
+chat:()=>`${hdr('Haire Assistant','home')}<div id="chat">${S.chat.map(m=>`<div class="b ${m[0]}">${m[1]}</div>`).join('')}</div><div style="margin-top:10px">${['Show my best shortlist','Verify a CV','Add a skills test','Schedule interviews'].map(c=>`<button class="ch" data-say="${c}">${c}</button>`).join('')}</div><div class="in"><input id="ci" placeholder="Ask Haire anything…"><button id="cs">↑</button></div>`,
+roles:()=>`<div class="row"><h2>Roles</h2><button class="tag" data-go="newrole" style="padding:8px 12px">+ New role</button></div><p class="m">Open roles, ranked by evidence.</p>${ROLES.map((r,i)=>`<button class="card row" data-role="${i}"><div class="ic">▤</div><div style="flex:1"><b>${r[0]}</b><p class="m">${r[1]}</p></div><div style="text-align:right"><div class="pr">${r[2]}</div><p class="m">applicants</p></div></button>`).join('')}`,
+newrole:()=>{const r=ROLES[S.ind];return`${hdr('New role','roles')}<span class="tag">${r[3].toUpperCase()}</span><h2>${r[0]}</h2><div class="card"><p class="m">Title</p><b>${r[0]}</b></div><div class="card"><p class="m">Location</p><b>${r[1].split('· ')[1]}, Nigeria</b></div><h3>Evidence to collect</h3><div>${CK.slice(0,4).map(c=>`<span class="ch on">${c[0].split(' ')[0]}</span>`).join('')}</div><button class="btn mint" data-go="roles">Publish & start screening</button><p class="mock">Sample data for demonstration</p>`},
+candidates:()=>`${hdr(ROLES[S.role][0],'roles')}<p class="m">Evidence score combines verification, assessment, interview and references.</p><div class="tabs"><button class="on">Shortlist</button><button>All ${ROLES[S.role][2]}</button><button>Flagged</button></div>${C.map((c,i)=>`<button class="card row" data-cand="${i}"><div class="sc">${c[1]}</div><div style="flex:1"><b>${c[0]}</b><p class="m">${c[2]}</p></div><span>›</span></button>`).join('')}`,
+candidate:()=>{const c=C[S.cand],L=['Work history verified','Skills assessment','Structured interview','References'];return`${hdr('Evidence profile','candidates')}<div class="card dk"><div class="row"><div><h2 style="margin:0">${c[0]}</h2><p class="m">${c[3]}</p></div><div class="sc" style="color:var(--n);background:var(--mint)">${c[1]}</div></div></div><h3>Why this score</h3>${c[4].map((v,i)=>`<div class="row m"><span>${L[i]}</span><b style="color:var(--txt)">${v}%</b></div><div class="bar"><i style="width:${v}%"></i></div>`).join('')}<div class="fl"><b>Note from Haire</b><br>${c[5]}</div><button class="btn" data-go="schedule">Schedule interview</button><button class="btn o" data-go="chat">Ask Haire about ${c[0].split(' ')[0]}</button>`},
+schedule:()=>`${hdr('Interview','candidate')}<h2>Pick a slot for ${C[S.cand][0].split(' ')[0]}</h2><p class="m">Haire sends the invite and handles reschedules.</p>${SL.map((s,i)=>`<button class="card row ${i==S.slot?'sel':''}" data-slot="${i}"><b>${s}</b><span class="m">45 min · video</span></button>`).join('')}<button class="btn mint" data-go="success" data-done="Interview invite sent|${C[S.cand][0]} · ${SL[S.slot]}">Send invite</button>`,
+success:()=>{const d=S.done||['All set','Done'];return`<div class="cen"><div class="big">✓</div><h2>${d[0]}</h2><p class="m">Confirmation sent by email and WhatsApp. Haire keeps the record.</p><div class="card">${d[1]}</div><button class="btn" data-go="roles">Back to roles</button><button class="btn o" data-go="home">Home</button></div>`},
+assess:()=>`<h2>Evidence checks</h2><p class="m">Choose what Haire collects for each role. Every candidate gets the same checks.</p>${CK.map((c,i)=>`<button class="card row ${S.chk[i]?'sel':''}" data-chk="${i}"><div style="flex:1"><b>${c[0]}</b><p class="m">${c[1]}</p></div><span class="ch ${S.chk[i]?'on':''}" style="margin:0">${S.chk[i]?'On':'Off'}</span></button>`).join('')}<button class="btn" data-go="roles">Apply to open roles</button>`,
+industries:()=>`<h2>Built for your sector</h2><p class="m">One platform, with templates for each industry.</p>${IND.map((x,i)=>`<button class="card row" data-ind="${i}"><div class="ic">${x[0]}</div><div style="flex:1"><b>${x[1]}</b><p class="m">${x[2]}</p></div><span>›</span></button>`).join('')}`,
+plans:()=>`${hdr('Plans','profile')}<div class="card"><b>Pilot</b><p class="m">1 open role · evidence checks · email support</p><b>₦0</b></div><div class="card dk"><div class="row"><b>Growth</b><span class="tag">POPULAR</span></div><p class="m">Up to 10 open roles · all checks · assistant · interview scheduling</p><h3 style="margin:8px 0 0">₦185,000<span class="m">/month</span></h3></div><div class="card"><b>Enterprise</b><p class="m">Unlimited roles · custom checks · single sign-on · dedicated support</p><b>Talk to us</b></div><button class="btn mint" data-pay="Haire Growth · monthly|185000">Upgrade to Growth</button><p class="mock">Sample pricing for demonstration</p>`,
+checkout:()=>{const p=S.pay||['Haire Growth · monthly',185000];return`${hdr('Checkout','plans')}<div class="card"><p class="m">Paying Haire</p><h2 style="margin:4px 0">${N(+p[1])}</h2><p class="m">${p[0]}</p></div><div class="tabs"><button class="on">Card</button><button>Transfer</button><button>USSD</button></div><div class="card"><p class="m">Card number</p><b>5399 •••• •••• 4421</b></div><div class="row"><div class="card" style="margin:0 5px 0 0"><p class="m">Expiry</p><b>08/29</b></div><div class="card" style="margin:0 0 0 5px"><p class="m">CVV</p><b>•••</b></div></div><button class="btn mint" data-go="success" data-done="Plan upgraded|${p[0]}">Pay ${N(+p[1])}</button><p class="m" style="text-align:center">Secured by Paystack · mock screen</p>`},
+profile:()=>`<div class="cen" style="padding-top:10px"><div class="big" style="border-radius:50%">T</div><h2 style="margin:0">Tunde Okeke</h2><p class="m">HR Lead · Retail bank · Lagos</p></div>${[['Plans & billing','plans'],['My roles','roles'],['Evidence checks','assess'],['Industries','industries'],['Replay intro','onboarding']].map(r=>`<button class="card row" data-go="${r[1]}"><b>${r[0]}</b><span>›</span></button>`).join('')}`};
+const M=[['START HERE',[['onboarding','Onboarding'],['signin','Sign up'],['otp','Verify code'],['homefirst','First run · industry']]],['HOME',[['home','Dashboard'],['chat','Haire assistant'],['roles','Roles']]],['HIRING FLOW',[['newrole','New role'],['candidates','Ranked shortlist'],['candidate','Evidence profile'],['schedule','Schedule interview'],['success','Confirmation']]],['FEATURES',[['assess','Evidence checks'],['industries','Industries']]],['ACCOUNT',[['plans','Plans'],['checkout','Checkout'],['profile','Profile']]]];
+const TABS=[['home','⌂','Home'],['roles','▤','Roles'],['chat','✦','Assistant'],['assess','✓','Checks'],['profile','◐','Me']],NO=['onboarding','signin','otp','success','chat','checkout','schedule','candidate','candidates','newrole','plans'];
+let cur='onboarding';
+const REP=[[/shortlist|best|top/i,'Top of your Relationship Manager shortlist: Amina Bello, evidence score 92. All 7 claims verified and a strong structured interview. Open her profile from Roles.'],[/verify|fake|cv|credential/i,'I check every claim at the source: employers, certificates, IDs. Overnight I flagged 3 of 86 CVs with mismatched dates. Nothing is rejected without you.'],[/assess|test|skill/i,'I can run a 25-minute skills assessment per role. For banking roles teams usually pick numeracy plus a customer dispute scenario. Turn it on under Checks.'],[/interview|schedule/i,'I can offer Amina three slots this week and send the invite by email and WhatsApp. Open her profile and tap Schedule interview.'],[/plan|price|cost/i,'Growth covers up to 10 open roles. You can compare plans under Me, then Plans & billing.'],[/./,'Understood. I will check the evidence on file and come back with a short list and the reasons behind it. Anything I should exclude?']];
+function say(t){if(!t.trim())return;S.chat.push(['u',t]);go('chat');setTimeout(()=>{S.chat.push(['a',REP.find(r=>r[0].test(t))[1]]);if(cur=='chat')go('chat',1)},700)}
+function go(id,keep){cur=id;if(id=='chat'&&!S.chat.length)S.chat=[['a','Hi Tunde, what are we working on? Ask about a role, a candidate or a check.']];$('#body').innerHTML=R[id]();$('#body').style.animation=keep?'none':'';const tb=NO.includes(id)?'':TABS.map(t=>`<button class="${t[0]==id?'on':''}" data-go="${t[0]}"><b>${t[1]}</b>${t[2]}</button>`).join('');$('#nav').innerHTML=tb;$('#nav').style.display=tb?'flex':'none';document.querySelectorAll('.it').forEach(e=>e.classList.toggle('on',e.dataset.id==id));side.classList.remove('open');if(id=='chat'){const c=$('#ci');c.onkeydown=e=>{if(e.key=='Enter')say(c.value)};$('#cs').onclick=()=>say(c.value);$('#body').scrollTop=1e5}}
+function mood(m){document.documentElement.dataset.mood=m;document.querySelectorAll('.mb').forEach(b=>b.textContent=m=='day'?'☾ Night mood':'☀ Day mood')}
+function toggleMood(){mood(document.documentElement.dataset.mood=='day'?'night':'day')}
+function reset(){S=init();go('onboarding')}
+function build(f=''){$('#list').innerHTML=M.map(g=>{const it=g[1].filter(x=>x[1].toLowerCase().includes(f));return it.length?`<div class="gl">${g[0]}</div>`+it.map(x=>`<button class="it ${x[0]==cur?'on':''}" data-id="${x[0]}">${x[1]}</button>`).join(''):''}).join('')}
+$('#q').oninput=e=>build(e.target.value.toLowerCase());
+document.addEventListener('click',e=>{const t=e.target.closest('[data-id],[data-go],[data-role],[data-cand],[data-slot],[data-ind],[data-chk],[data-pay],[data-say]');if(!t)return;const d=t.dataset;
+if(d.done)S.done=d.done.split('|');
+if(d.id)return go(d.id);if(d.say)return say(d.say);
+if(d.role!=null){S.role=+d.role;return go('candidates')}if(d.cand!=null){S.cand=+d.cand;return go('candidate')}
+if(d.slot!=null){S.slot=+d.slot;return go('schedule',1)}if(d.ind!=null){S.ind=+d.ind;return go('newrole')}
+if(d.chk!=null){S.chk[+d.chk]^=1;return go('assess',1)}
+if(d.pay){const p=d.pay.split('|');S.pay=[p[0],p[1]];return go('checkout')}
+if(d.go)go(d.go)});
+function fit(){const h=innerHeight,w=$('#stage').clientWidth,k=Math.min(1,(h-30)/800,(w-20)/390);$('#fit').style.transform=`scale(${k})`;$('#fit').style.margin=`${(800*k-800)/2}px ${(390*k-390)/2}px`}
+addEventListener('resize',fit);mood((function(){try{return localStorage.getItem('haire-mood')==='night'?'night':'day'}catch(e){return'day'}})());build();go('onboarding');fit();
+setTimeout(()=>$('#load').classList.add('off'),1900);
+</script></body></html>
