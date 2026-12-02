@@ -29,7 +29,9 @@
 <section class="phero"><div class="wrap"><p class="eyebrow"><i class="dot"></i><span>Interactive demo</span></p><h1 class="ph">Try Haire <em class="serif">yourself.</em></h1><p class="lead" style="opacity:1;animation:none">This is a working prototype with sample data. Click through it the way a hiring lead would. Nothing you do here is stored.</p></div></section>
 <section class="demo"><div class="wrap">
 <div class="dframe"><div class="dcap"><span>Fig. 1 · Haire app, sample data</span><a href="/demo-app.html" target="_blank" rel="noopener">Open full screen</a></div>
-<iframe src="/demo-app.html" title="Haire interactive demo" loading="lazy"></iframe></div>
+<div class="dload" id="dload" role="status" aria-live="polite"><p class="dl-k">Opening the file</p><ol class="dl-steps"><li>Loading sample candidates</li><li>Checking evidence</li><li>Ready</li></ol><div class="dl-bar"><i></i></div></div>
+<iframe id="dframe" src="/demo-app.html" title="Haire interactive demo"></iframe></div>
+<script>(function(){var f=document.getElementById("dframe"),l=document.getElementById("dload"),t=Date.now(),done=false;function hide(){if(done)return;done=true;var w=Math.max(0,1500-(Date.now()-t));setTimeout(function(){l.classList.add("off");setTimeout(function(){l.style.display="none"},400)},w)}f.addEventListener("load",hide);setTimeout(hide,12000)})()</script>
 </div></section>
 <section class="paperup" style="padding:100px 0"><div class="wrap"><div class="bgrid">
 <div><p class="kicker rv">What to try</p><ol class="learn"><li class="rv"><span>01</span>Start on the dashboard and open the shortlist for a Relationship Manager role</li><li class="rv"><span>02</span>Read a candidate’s evidence profile and the note Haire left on it</li><li class="rv"><span>03</span>Ask the assistant a question, then schedule an interview</li><li class="rv"><span>04</span>Switch to night mode from the side panel</li></ol></div>
