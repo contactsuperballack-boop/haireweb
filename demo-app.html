@@ -130,6 +130,6 @@ if(d.chk!=null){S.chk[+d.chk]^=1;return go('assess',1)}
 if(d.pay){const p=d.pay.split('|');S.pay=[p[0],p[1]];return go('checkout')}
 if(d.go)go(d.go)});
 function fit(){const h=innerHeight,w=$('#stage').clientWidth,k=Math.min(1,(h-30)/800,(w-20)/390);$('#fit').style.transform=`scale(${k})`;$('#fit').style.margin=`${(800*k-800)/2}px ${(390*k-390)/2}px`}
-addEventListener('resize',fit);mood((function(){try{return localStorage.getItem('haire-mood')==='night'?'night':'day'}catch(e){return'day'}})());build();go('onboarding');fit();
+addEventListener('resize',fit);mood((function(){try{return sessionStorage.getItem('haire-mood')==='night'?'night':'day'}catch(e){return'day'}})());build();go('onboarding');fit();
 setTimeout(()=>$('#load').classList.add('off'),1900);
 </script></body></html>
