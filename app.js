@@ -23,9 +23,9 @@ els.forEach(function(e){EN[e.dataset.i]=EN[e.dataset.i]||e.textContent});
 function split(){var h=document.getElementById("h1"),n=0;if(!h)return;var ws=h.textContent.trim().split(/\s+/),k=ws.length>3?ws.length-2:ws.length;h.innerHTML=ws.map(function(w,j){return '<span class="w'+(j>=k?' em':'')+'"><i style="--n:'+(n++)+'">'+w+'</i></span>'}).join(" ")}
 function setLang(l){lang=l;root.lang=l;root.dir=l==="ar"?"rtl":"ltr";var D=Object.assign({},EN,L[l]||{});els.forEach(function(e){e.textContent=D[e.dataset.i]});split();applyX();try{localStorage.setItem("haire-lang",l)}catch(e){}}
 document.getElementById("lang").onchange=function(){setLang(this.value)};
-function setMood(m){root.dataset.theme=m;try{localStorage.setItem("haire-mood",m)}catch(e){}}
+function setMood(m){root.dataset.theme=m;try{sessionStorage.setItem("haire-mood",m)}catch(e){}}
 document.getElementById("mood").onclick=function(){setMood(root.dataset.theme==="night"?"day":"night")};
-var m=null,l=null;try{m=localStorage.getItem("haire-mood");l=localStorage.getItem("haire-lang")}catch(e){}
+var m=null,l=null;try{m=sessionStorage.getItem("haire-mood");l=localStorage.getItem("haire-lang")}catch(e){}
 setMood(m||"day");
 if(l&&l!=="en"&&L[l]){document.getElementById("lang").value=l;setLang(l)}else split();
 setTimeout(function(){var t=document.getElementById("third");if(!t)return;t.classList.add("verified");var g=document.getElementById("tag3");g.textContent=Object.assign({},EN,L[lang]||{}).v;g.dataset.i="v"},3800);
